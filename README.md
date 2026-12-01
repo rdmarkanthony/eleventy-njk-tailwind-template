@@ -14,7 +14,7 @@
 3. Install dependencies:
    `pnpm install`
 4. Start the development server:
-   `pnpm start`
+   `pnpm dev`
 5. Build for production:
    `pnpm build`
 
@@ -42,7 +42,7 @@ Pages use `layout: base.njk` in front matter. To add page-specific markup to the
 
 ### SEO
 
-Set `url` in `src/_data/site.json` (e.g. `https://example.com`) to enable `og:image`, `og:url` and the canonical link. Pages can set `pageDescription`, `pageKeywords`, `pageImage` and `pageURL` in front matter.
+Set `url` in `src/_data/site.js` (e.g. `https://example.com`) to enable `og:image`, `og:url` and the canonical link. Pages can set `pageDescription`, `pageKeywords`, `pageImage` and `pageURL` in front matter.
 
 ### Environment variables
 
