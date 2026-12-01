@@ -1,0 +1,136 @@
+.js-animate [data-animate]:not(.animate__animated) {
+    opacity: 0;
+}
+
+/* if _animate never starts */
+.js-animate:not(.js-animate-ready) [data-animate]:not(.animate__animated) {
+    animation: dataAnimateFallback 0s 3s forwards;
+}
+@keyframes dataAnimateFallback {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUpSmall {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+.animate__fadeInUpSmall {
+    -webkit-animation-name: fadeInUpSmall;
+    animation-name: fadeInUpSmall;
+}
+
+@keyframes fadeInDownSmall {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -40px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+.animate__fadeInDownSmall {
+    -webkit-animation-name: fadeInDownSmall;
+    animation-name: fadeInDownSmall;
+}
+
+/* a marker grows behind the words, line by line: <mark class="highlight" data-animate="highlight"> */
+.highlight {
+    color: inherit;
+    background: linear-gradient(var(--highlight-color, #fde68a), var(--highlight-color, #fde68a)) no-repeat 0 100% / 100% var(--highlight-height, 100%);
+}
+@keyframes highlight {
+    0% {
+        opacity: 1;
+        background-size: 0% var(--highlight-height, 100%);
+    }
+    100% {
+        opacity: 1;
+        background-size: 100% var(--highlight-height, 100%);
+    }
+}
+.animate__highlight {
+    animation-name: highlight;
+}
+
+/* from blurred to sharp: data-animate="blurIn", on a .js-splittext title word by word */
+@keyframes blurIn {
+    0% {
+        opacity: 0;
+        filter: blur(12px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+.animate__blurIn {
+    animation-name: blurIn;
+}
+
+@keyframes pullUp {
+    0% {
+        transform: translateY(calc(102% + 0.25em));
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes pullDown {
+    0% {
+        transform: translateY(calc(-102% - 0.25em));
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.js-splittext .line-parent {
+    position: relative;
+    overflow: hidden;
+}
+
+.js-splittext-animate .word {
+    transform: translateY(100%);
+}
+
+.js-splittext-animated {
+    opacity: 1;
+    animation: none;
+    animation-delay: 0.1s;
+    --pullup-delay: 0.1s;
+}
+.js-splittext-animated .word {
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    animation-delay: calc(var(--pullup-delay) + 0.1s * var(--index));
+    animation-fill-mode: forwards;
+    animation-name: pullUp;
+}
+.js-splittext-animated.pullDown .word {
+    animation-name: pullDown;
+}
+.js-splittext.blurIn .line-parent {
+    overflow: visible;
+}
+.js-splittext-animate.blurIn .word {
+    opacity: 0;
+    transform: none;
+}
+.js-splittext-animated.blurIn .word {
+    animation-duration: 0.9s;
+    animation-name: blurIn;
+}
+.js-splittext-animated .word .emoji {
+    animation-duration: 1s;
+    animation-name: popIn;
+}
