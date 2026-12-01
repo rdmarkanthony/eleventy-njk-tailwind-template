@@ -1,3 +1,4 @@
+import fs from "fs";
 import esbuild from "esbuild";
 import dotenv from "dotenv";
 
@@ -13,12 +14,19 @@ const publicEnv = Object.fromEntries(
         .map(([key, value]) => [`process.env.${key}`, JSON.stringify(value)])
 );
 
+// old hashed chunks pile up otherwise
+fs.rmSync("public/assets/js", { recursive: true, force: true });
+
 const ctx = await esbuild.context({
     entryPoints: ["src/assets/js/script.js"],
     bundle: true,
     minify: !isWatch,
     sourcemap: isWatch,
-    outfile: "public/assets/js/script.js",
+    outbase: "src/assets/js",
+    outdir: "public/assets/js",
+    // lazy-loaded libraries become their own chunks
+    splitting: true,
+    chunkNames: "chunks/[name]-[hash]",
     format: "esm",
     target: ["es2020"],
     define: publicEnv,

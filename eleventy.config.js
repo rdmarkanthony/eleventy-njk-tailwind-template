@@ -33,6 +33,7 @@ export default function (eleventyConfig) {
                 parser: "html",
                 printWidth: 300,
                 tabWidth: 4,
+                embeddedLanguageFormatting: "off",
             });
         }
         return content;
