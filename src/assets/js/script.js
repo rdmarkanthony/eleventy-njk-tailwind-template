@@ -1,4 +1,6 @@
 import { _event } from "./utils/_event";
+import { _lazyLoad } from "./utils/_lazyLoad";
+import { _animate } from "./utils/_animate";
 
 class _projName {
     constructor(props) {
@@ -19,6 +21,9 @@ class _projName {
     init() {
         // for resize
         _event.resize((state) => this.resize(state));
+
+        _lazyLoad();
+        new _animate({ adjacentDelay: 0.2 });
 
         if (this.debug) console.log("_projName", this);
     }

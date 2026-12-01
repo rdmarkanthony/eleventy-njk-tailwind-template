@@ -1,4 +1,8 @@
 @import "tailwindcss";
 
+@import "animate.css";
+
+@import "./components/data-animate.css";
+
 /* dark mode via .dark class */
 @custom-variant dark (&:where(.dark, .dark *));
