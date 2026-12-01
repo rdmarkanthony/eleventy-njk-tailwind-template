@@ -17,6 +17,7 @@ pnpm-debug.log*
 
 .firebase
 .firebaserc
+firebase.json
 
 # Environment files
 .env
